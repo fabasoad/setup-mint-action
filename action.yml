@@ -58,11 +58,11 @@ runs:
     - name: Download binary
       if: ${{ steps.info.outputs.bin-installed == 'false' }}
       id: download-binary
-      uses: robinraju/release-downloader@v1
+      uses: robinraju/release-downloader@28fc21f50d76778e7023361aa1f863e717d3d56f # v1.13
       with:
         repository: "mint-lang/mint"
         latest: "${{ inputs.version == 'latest' }}"
-        tag: "${{ inputs.version == 'latest' && '' || inputs.version }}"
+        tag: "${{ case(inputs.version == 'latest', '', inputs.version) }}"
         fileName: "${{ format(steps.binary-name.outputs.template, '*') }}"
         out-file-path: "${{ steps.info.outputs.bin-dir }}"
         token: "${{ inputs.github-token }}"
