@@ -62,7 +62,7 @@ runs:
       with:
         repository: "mint-lang/mint"
         latest: "${{ inputs.version == 'latest' }}"
-        tag: "${{ inputs.version == 'latest' && '' || inputs.version }}"
+        tag: "${{ case(inputs.version == 'latest', '', inputs.version) }}"
         fileName: "${{ format(steps.binary-name.outputs.template, '*') }}"
         out-file-path: "${{ steps.info.outputs.bin-dir }}"
         token: "${{ inputs.github-token }}"
